@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Fira Code", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    background-color: #060b18;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #060b18;
+  }
+
+  /* Custom subtle dark-navy scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #060b18;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3b82f6;
+  }
+}
+
+/* Architectural subtle square grid background */
+.bg-grid-navy {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(59, 130, 246, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.055) 1px, transparent 1px);
+}
+
+/* Premium glassmorphism cards */
+.glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(13, 22, 45, 0.72) 0%,
+    rgba(9, 15, 32, 0.86) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(96, 165, 250, 0.14);
+  box-shadow: 0 10px 30px -12px rgba(2, 6, 23, 0.7);
+}
+
+.glass-card-hover {
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(56, 189, 248, 0.36);
+  box-shadow:
+    0 18px 38px -14px rgba(2, 6, 23, 0.85),
+    0 0 24px -8px rgba(59, 130, 246, 0.22);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 6.5s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient-x {
+  background-size: 200% 200%;
+  animation: gradientShift 6s ease infinite;
+}
+
+@keyframes orbDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+  }
+}
+
+.animate-orb-slow {
+  animation: orbDrift 12s ease-in-out infinite;
+}
+
+@keyframes borderGlowPulse {
+  0%, 100% {
+    box-shadow: 0 0 18px -4px rgba(59, 130, 246, 0.25), 0 10px 30px -12px rgba(2, 6, 23, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 28px -2px rgba(34, 211, 238, 0.35), 0 10px 30px -12px rgba(2, 6, 23, 0.7);
+  }
+}
+
+.glow-border-pulse {
+  animation: borderGlowPulse 4.5s ease-in-out infinite;
+}
+
+.btn-interactive {
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease,
+    border-color 0.22s ease,
+    background-color 0.22s ease;
+}
+
+.btn-interactive:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.btn-interactive:active {
+  transform: translateY(0px) scale(0.98);
+}
+
+@keyframes cursorRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.2);
+    opacity: 0;
+  }
+}
+
+.animate-cursor-ripple {
+  animation: cursorRipple 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Respect user reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-float-gentle,
+  .animate-gradient-x,
+  .animate-orb-slow,
+  .glow-border-pulse,
+  .animate-cursor-ripple {
+    animation: none !important;
+  }
+  .glass-card-hover,
+  .btn-interactive {
+    transition: none !important;
+  }
+}
+
+/* Hide scrollbars cleanly for mobile horizontal scroll-snap sliders */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

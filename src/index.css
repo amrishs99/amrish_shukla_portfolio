@@ -197,3 +197,129 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Cinematic Preloader Animations */
+@keyframes preloaderLetterReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.animate-preloader-letter {
+  opacity: 0;
+  animation: preloaderLetterReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes preloaderLineExpand {
+  0% {
+    transform: scaleX(0);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.animate-preloader-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: preloaderLineExpand 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.9s forwards;
+}
+
+@keyframes preloaderOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes preloaderOrbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-orbit-cw {
+  animation: preloaderOrbitSpin 16s linear infinite;
+}
+
+.animate-orbit-ccw {
+  animation: preloaderOrbitSpinReverse 22s linear infinite;
+}
+
+.animate-orbit-cw-slow {
+  animation: preloaderOrbitSpin 28s linear infinite;
+}
+
+.animate-counter-cw {
+  animation: preloaderOrbitSpinReverse 16s linear infinite;
+}
+
+.animate-counter-ccw {
+  animation: preloaderOrbitSpin 22s linear infinite;
+}
+
+.animate-counter-cw-slow {
+  animation: preloaderOrbitSpinReverse 28s linear infinite;
+}
+
+@keyframes preloaderHolderWobble {
+  0%, 100% {
+    transform: rotate(-8deg) scale(1);
+  }
+  50% {
+    transform: rotate(8deg) scale(1.05);
+  }
+}
+
+.animate-holder-subtle {
+  animation: preloaderHolderWobble 4s ease-in-out infinite;
+}
+
+@keyframes preloaderShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-preloader-shimmer {
+  animation: preloaderShimmer 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-preloader-letter {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  .animate-preloader-line {
+    transform: scaleX(1) !important;
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  .animate-orbit-cw,
+  .animate-orbit-ccw,
+  .animate-orbit-cw-slow,
+  .animate-counter-cw,
+  .animate-counter-ccw,
+  .animate-counter-cw-slow,
+  .animate-holder-subtle,
+  .animate-preloader-shimmer {
+    animation: none !important;
+  }
+}

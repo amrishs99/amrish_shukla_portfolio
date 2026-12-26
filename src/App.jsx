@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { FileWarning, X } from 'lucide-react';
 import { About } from './components/About';
+import { CinematicPreloader } from './components/CinematicPreloader';
 import { Contact } from './components/Contact';
 import { CustomCursor } from './components/CustomCursor';
 import { Education } from './components/Education';
@@ -12,10 +13,16 @@ import { Navbar } from './components/Navbar';
 import { Projects } from './components/Projects';
 import { ScrollToTop } from './components/ScrollToTop';
 import { Skills } from './components/Skills';
+import { StatsCounter } from './components/StatsCounter';
 import { handleResumeDownload } from './utils/resumeDownload';
 
 export function App() {
+  const [showPreloader, setShowPreloader] = useState(true);
   const [resumeToast, setResumeToast] = useState('');
+
+  const handlePreloaderComplete = useCallback(() => {
+    setShowPreloader(false);
+  }, []);
 
   const onDownloadResume = () => {
     handleResumeDownload((expectedPath) => {
@@ -28,12 +35,16 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      {showPreloader && (
+        <CinematicPreloader onComplete={handlePreloaderComplete} />
+      )}
       <div className="min-h-screen bg-[#060B18] text-slate-100">
         <CustomCursor />
         <Navbar />
 
       <main>
         <Hero onDownloadResume={onDownloadResume} />
+        <StatsCounter />
         <About />
         <Skills />
         <Experience />
